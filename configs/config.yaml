@@ -25,4 +25,4 @@ catboost:
   depth: 8
   loss_function: RMSE
   early_stopping_rounds: 100
-  verbose: 250
+  verbose: 500
