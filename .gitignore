@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Данные и артефакты (не коммитим)
+data/raw/
+data/processed/
+models/
+catboost_info/
+*.cbm
+*.joblib
+
+# Секреты и прочее
+.env
+.DS_Store

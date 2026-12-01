@@ -1,0 +1,28 @@
+# Конфиг обучения. Все пути — относительно корня репозитория.
+seed: 42
+
+paths:
+  raw_listings: data/raw/moscow_listings.parquet
+  metro: data/raw/metro_stations.csv
+  clean_listings: data/processed/moscow_clean.parquet
+  model_dir: models
+  reports_dir: reports
+
+# Временной сплит по дате публикации объявления:
+#   train: date <  val_start
+#   val:   val_start <= date < test_start   (ранняя остановка CatBoost)
+#   test:  date >= test_start               (финальная оценка, "будущее")
+split:
+  val_start: "2020-10-01"
+  test_start: "2021-01-01"
+
+ridge:
+  alpha: 1.0
+
+catboost:
+  iterations: 3000
+  learning_rate: 0.08
+  depth: 8
+  loss_function: RMSE
+  early_stopping_rounds: 100
+  verbose: 250
